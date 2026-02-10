@@ -1,0 +1,91 @@
+# Training Configuration for RL Financial Trading
+
+# Environment settings
+env:
+  initial_balance: 100000.0
+  transaction_cost: 0.001  # 0.1% transaction cost
+  max_position: 1.0  # 100% of portfolio
+  lookback_window: 20
+
+# Data settings
+data:
+  n_periods: 1000
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+# Training settings
+training:
+  n_episodes: 1000
+  eval_freq: 100
+  save_freq: 200
+  device: "auto"  # auto, cpu, cuda, mps
+
+# Agent configurations
+agents:
+  dqn:
+    learning_rate: 0.001
+    gamma: 0.99
+    epsilon: 1.0
+    epsilon_decay: 0.995
+    epsilon_min: 0.01
+    memory_size: 10000
+    batch_size: 32
+    target_update_freq: 100
+
+  double_dqn:
+    learning_rate: 0.001
+    gamma: 0.99
+    epsilon: 1.0
+    epsilon_decay: 0.995
+    epsilon_min: 0.01
+    memory_size: 10000
+    batch_size: 32
+    target_update_freq: 100
+
+  ppo:
+    learning_rate: 0.0003
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_ratio: 0.2
+    value_coef: 0.5
+    entropy_coef: 0.01
+    max_grad_norm: 0.5
+
+  sac:
+    learning_rate: 0.0003
+    gamma: 0.99
+    tau: 0.005
+    alpha: 0.2
+
+# Evaluation settings
+evaluation:
+  n_episodes: 10
+  metrics:
+    - total_return
+    - annualized_return
+    - volatility
+    - sharpe_ratio
+    - sortino_ratio
+    - calmar_ratio
+    - max_drawdown
+    - var_95
+    - cvar_95
+    - total_trades
+    - win_rate
+    - avg_trade_return
+
+# Logging settings
+logging:
+  log_level: "INFO"
+  log_file: "logs/training.log"
+  tensorboard_log_dir: "tensorboard_logs"
+  wandb_project: "rl-financial-trading"
+  wandb_entity: null
+
+# Safety settings
+safety:
+  max_episode_steps: 1000
+  max_portfolio_loss: 0.5  # Stop if portfolio loses 50%
+  max_drawdown_threshold: 0.3  # Stop if max drawdown exceeds 30%
+  transaction_cost_warning: 0.01  # Warn if transaction costs exceed 1%
